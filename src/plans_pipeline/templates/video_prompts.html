@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Prompts de video · {{ display_name }} · {{ month|capitalize }} {{ year }}</title><style>
+{% include "_fonts.html" %}
+@page { size: 612pt 792pt; margin: 48pt 50pt 50pt 50pt;
+  @bottom-left { content: "{{ brand.name }} · Prompts Seedance 2.0 mini · {{ display_name }} · {{ month|capitalize }} {{ year }}"; color: #8A8079; font-family: "Atkinson"; font-size: 8.5pt; }
+  @bottom-right { content: counter(page); color: #8A8079; font-family: "Atkinson"; font-size: 8.5pt; } }
+body { color: #1F1C1A; }
+.cover { page-break-after: always; padding-top: 120pt; }
+.cover .k { color: #8A8079; font-size: 11pt; font-weight: 700; letter-spacing: 0.22em; }
+.cover h1 { font-size: 34pt; line-height: 40pt; margin-top: 10pt; }
+.cover .line { width: 60pt; height: 3pt; background: {{ accent }}; margin: 18pt 0; }
+.cover p { font-size: 12.5pt; line-height: 19pt; color: #4A4540; max-width: 440pt; margin-bottom: 8pt; }
+.week { page-break-before: always; }
+.head { border-bottom: 2pt solid {{ accent }}; padding-bottom: 8pt; margin-bottom: 18pt; }
+.head .k { font-size: 10.5pt; font-weight: 700; letter-spacing: 0.2em; color: #8A8079; }
+.head h2 { font-size: 21pt; line-height: 26pt; margin-top: 3pt; }
+.plan { margin-bottom: 20pt; page-break-inside: avoid; }
+.plan h3 { font-size: 15pt; line-height: 19pt; }
+.plan h3 .n { color: {{ accent }}; margin-right: 6pt; }
+.meta { margin-top: 4pt; font-size: 10pt; color: #6E655E; line-height: 14pt; }
+.meta b { color: #1F1C1A; }
+.narr { margin-top: 6pt; font-size: 10.5pt; line-height: 15pt; font-style: italic; color: #4A4540; border-left: 2.5pt solid {{ accent }}; padding-left: 8pt; }
+.prompt { margin-top: 8pt; background: #F4F0E8; border: 0.8pt solid #E3D7C2; border-radius: 6pt; padding: 10pt 12pt; font-size: 10.5pt; line-height: 15.5pt; white-space: pre-wrap; }
+</style></head><body>
+<div class="cover">
+  <div class="k">PROMPTS · SEEDANCE 2.0 MINI</div>
+  <h1>Planes de la semana<br>en {{ display_name }}</h1>
+  <div class="line"></div>
+  <p>{{ month|capitalize }} {{ year }} · {{ weeks|length }} semanas · {{ rules.plans_per_week }} videos por semana, en el mismo orden del guion.</p>
+  <p>Configuración para cada video: vertical 9:16, duración igual a la del guion (indicada en cada plan), audio activado.</p>
+  <p>Cada prompt pide solo música y sonido ambiente, sin voces ni texto en pantalla, porque la narración va encima.</p>
+</div>
+{% for w in weeks %}
+<div class="week">
+  <div class="head"><div class="k">SEMANA {{ loop.index }}</div><h2>{{ w.range|capitalize }}</h2></div>
+  {% for p in w.plans %}
+  <div class="plan">
+    <h3><span class="n">{{ loop.index }}.</span>{{ p.title }}</h3>
+    <div class="meta"><b>Duración:</b> {{ p.video_seconds }} s · <b>9:16</b>{% if p.style %} · <b>Estilo:</b> {{ p.style }}{% endif %}{% if p.music %} · <b>Música:</b> {{ p.music }}{% endif %}</div>
+    <div class="narr">“{{ p.narration }}”</div>
+    <div class="prompt">{{ p.prompt }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+</body></html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Planes de {{ month_title }} {{ year }} · {{ city.display_name }}</title>
+<style>
+@font-face { font-family: "Poppins"; font-weight: 300; font-style: normal; src: url("{{ fonts }}/Poppins-Light.ttf"); }
+@font-face { font-family: "Poppins"; font-weight: 300; font-style: italic; src: url("{{ fonts }}/Poppins-LightItalic.ttf"); }
+@font-face { font-family: "Poppins"; font-weight: 400; src: url("{{ fonts }}/Poppins-Regular.ttf"); }
+@font-face { font-family: "Poppins"; font-weight: 500; src: url("{{ fonts }}/Poppins-Medium.ttf"); }
+@font-face { font-family: "Poppins"; font-weight: 700; src: url("{{ fonts }}/Poppins-Bold.ttf"); }
+@font-face { font-family: "Lora"; font-style: italic; src: url("{{ fonts }}/Lora-Italic-Variable.ttf"); }
+@font-face { font-family: "InterFlecha"; font-weight: 500; src: url("{{ fonts }}/Inter-Medium.otf"); }
+
+/* Página del tamaño de una pantalla de celular (9:16). En el celular 1 pt ≈ 1 px. */
+@page { size: 360pt 640pt; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: "Poppins"; color: {{ t.ink }}; }
+a { color: inherit; text-decoration: none; }
+.flecha { font-family: "InterFlecha"; font-weight: 500; }
+.serif { font-family: "Lora"; font-style: italic; font-weight: 400; }
+
+.pagina { position: relative; width: 360pt; height: 640pt; overflow: hidden; page-break-after: always; }
+.pagina:last-child { page-break-after: auto; }
+.oscura { background: {{ t.dark }} url("{{ bg_pattern }}") repeat 0 0; background-size: 120pt 120pt; color: {{ t.light }}; }
+.clara { background: {{ t.light }}; }
+
+/* ---------- PORTADA ---------- */
+.hilo { position: absolute; left: 0; top: 0; width: 360pt; height: 640pt; }
+.iso { position: absolute; left: 20pt; top: 24pt; width: 24pt; }
+.p-lbl { position: absolute; left: 20pt; top: 178pt; font-size: 9pt; font-weight: 700; letter-spacing: 0.3em; color: {{ pc.accent }}; }
+.p-mes { position: absolute; left: 16pt; top: 190pt; font-size: 62pt; line-height: 72pt; color: {{ t.light }}; }
+.p-linea { position: absolute; left: 20pt; top: 274pt; width: 40pt; height: 1.2pt; background: {{ pc.accent }}; }
+.p-anio { position: absolute; left: 70pt; top: 266pt; font-size: 11pt; font-weight: 500; letter-spacing: 0.5em; }
+.p-en { position: absolute; left: 20pt; top: 302pt; font-size: 9pt; font-weight: 700; letter-spacing: 0.3em; color: {{ pc.accent }}; }
+.p-ciudad { position: absolute; left: 20pt; top: 316pt; width: 330pt; font-size: 32pt; font-weight: 700; line-height: 36pt; color: {{ pc.name }}; }
+.p-region { position: absolute; left: 20pt; top: 356pt; width: 320pt; font-size: 8.5pt; font-weight: 500; letter-spacing: 0.16em; opacity: 0.8; }
+.p-txt { position: absolute; left: 20pt; top: 392pt; width: 320pt; font-size: 12pt; font-weight: 300; line-height: 18pt; opacity: 0.95; }
+.p-txt b { font-weight: 700; color: {{ pc.accent }}; }
+.p-cats { position: absolute; left: 20pt; top: 482pt; width: 330pt; }
+.p-cats a { display: inline-block; margin: 0 5pt 7pt 0; padding: 4.5pt 10pt 4pt 8pt; border-radius: 12pt; border: 0.8pt solid rgba(247,241,230,0.35);
+  font-size: 9.5pt; font-weight: 500; }
+.p-cats a i { display: inline-block; width: 8pt; height: 8pt; border-radius: 4pt; margin-right: 5pt; vertical-align: -0.5pt; border: 0.6pt solid rgba(247,241,230,0.6); }
+.p-pie { position: absolute; left: 20pt; right: 20pt; top: 600pt; border-top: 0.6pt solid rgba(247,241,230,0.25); padding-top: 10pt; font-size: 8pt; letter-spacing: 0.2em; }
+.p-pie img { width: 64pt; vertical-align: -2pt; }
+.p-pie .der { position: absolute; right: 0; top: 11pt; font-weight: 300; }
+
+/* ---------- CABECERA DE PÁGINAS CLARAS ---------- */
+.mini { position: absolute; left: 0; top: 0; width: 360pt; height: 26pt; }
+.c-ind { position: absolute; right: 20pt; top: 27pt; height: 22pt; padding: 4.5pt 11pt 0 11pt; border-radius: 11pt; background: {{ t.dark }}; color: {{ t.light }};
+  font-size: 9pt; font-weight: 700; letter-spacing: 0.08em; }
+
+/* ---------- ÍNDICE ---------- */
+.i-tit { position: absolute; left: 20pt; top: 66pt; font-size: 30pt; line-height: 34pt; color: {{ t.dark }}; }
+.i-sub { position: absolute; left: 20pt; top: 104pt; width: 320pt; font-size: 10.5pt; font-weight: 300; line-height: 15pt; color: #5B5650; }
+.i-lista { position: absolute; left: 20pt; width: 320pt; }
+.i-cab { position: relative; height: 30pt; border-radius: 8pt; color: #FFFFFF; padding: 7.5pt 0 0 30pt; font-size: 11pt; font-weight: 700; letter-spacing: 0.16em; margin-top: 10pt; }
+.i-cab i { position: absolute; left: 10pt; top: 9pt; width: 12pt; height: 12pt; border-radius: 6pt; background: rgba(255,255,255,0.3); border: 1pt solid rgba(255,255,255,0.8); }
+.i-cab .n { position: absolute; right: 11pt; top: 8.5pt; font-size: 9.5pt; font-weight: 500; letter-spacing: 0; }
+.i-fila { display: block; position: relative; height: 40pt; border-bottom: 0.7pt solid #E3D7C2; }
+.i-fila .f { position: absolute; left: 0; top: 6pt; width: 32pt; height: 29pt; border-radius: 5pt; overflow: hidden; text-align: center; background: #FFFFFF; border: 0.7pt solid #E3D7C2; }
+.i-fila .f .d { display: block; height: 10pt; font-size: 6.6pt; font-weight: 700; color: #FFFFFF; letter-spacing: 0.08em; line-height: 10.4pt; }
+.i-fila .f .n { display: block; font-size: 12pt; font-weight: 700; line-height: 18pt; }
+.i-fila .t { position: absolute; left: 42pt; top: 6pt; width: 258pt; font-size: 11.5pt; font-weight: 700; line-height: 15pt; white-space: nowrap; overflow: hidden; }
+.i-fila .l { position: absolute; left: 42pt; top: 22pt; width: 258pt; font-size: 9pt; font-weight: 300; color: #6E655E; white-space: nowrap; overflow: hidden; }
+.i-fila .ir { position: absolute; right: 2pt; top: 12pt; font-size: 12pt; color: #B0A497; }
+
+.pie { position: absolute; left: 20pt; right: 20pt; top: 612pt; font-size: 8pt; font-weight: 300; color: #8A8079; letter-spacing: 0.12em; }
+.pie .der { position: absolute; right: 0; top: 0; }
+
+/* ---------- CIERRE (propuesta 1) ---------- */
+.adorno { position: absolute; left: 128pt; top: 0; width: 104pt; }
+.cierre-iso { position: absolute; left: 160pt; top: 146pt; width: 40pt; }
+.cierre-tit { position: absolute; left: 0; width: 360pt; top: 220pt; text-align: center; font-size: 30pt; line-height: 36pt; color: {{ t.light }}; }
+.cierre-sub { position: absolute; left: 0; width: 360pt; top: 300pt; text-align: center; font-size: 12.5pt; font-weight: 700; }
+.cierre-sub b { color: {{ pc.accent }}; }
+.cierre-cita { position: absolute; left: 26pt; top: 340pt; width: 308pt; border: 1pt solid {{ pc.accent }}; border-radius: 12pt; padding: 16pt 20pt;
+  text-align: center; font-size: 12.5pt; font-weight: 300; font-style: italic; line-height: 19pt; }
+.proximo { position: absolute; left: 0; width: 360pt; top: 464pt; text-align: center; }
+.proximo .lbl { font-size: 9pt; font-weight: 700; letter-spacing: 0.3em; color: {{ pc.accent }}; margin-bottom: 9pt; }
+.proximo .h2 { display: inline-block; width: 56pt; height: 62pt; border-radius: 7pt; background: {{ t.light }}; overflow: hidden; }
+.proximo .h2 .d { display: block; height: 17pt; background: {{ pc.accent }}; color: {{ t.dark }}; font-size: 8.5pt; font-weight: 700; letter-spacing: 0.2em; line-height: 17.6pt; }
+.proximo .h2 .n { display: block; font-size: 22pt; font-weight: 700; line-height: 44pt; color: {{ t.dark }}; }
+.muestra { position: absolute; left: 0; width: 360pt; top: 580pt; text-align: center; font-size: 7.5pt; font-weight: 300; opacity: 0.7; }
+
+/* ---------- 3 PLANES POR PÁGINA ---------- */
+.rng { position: absolute; left: 20pt; top: 60pt; font-size: 19pt; line-height: 22pt; color: {{ t.dark }}; }
+.rng b { font-family: "Poppins"; font-style: normal; font-weight: 700; color: {{ t.red }}; }
+.lista3 { position: absolute; left: 16pt; top: 92pt; width: 328pt; }
+.pl { position: relative; height: 162pt; margin-bottom: 8pt; background: #FFFFFF; border-radius: 12pt; overflow: hidden; border: 0.8pt solid #E6DCC9; }
+.pl .im { position: absolute; left: 0; top: 0; width: 112pt; height: 162pt; }
+.pl .br { position: absolute; left: 112pt; top: 0; width: 3pt; height: 162pt; }
+.pl .hj { position: absolute; left: 9pt; top: 9pt; width: 38pt; height: 43pt; border-radius: 6pt; background: #FFFFFF; text-align: center; overflow: hidden; }
+.pl .hj .d { display: block; height: 13pt; color: #FFFFFF; font-size: 7pt; font-weight: 700; letter-spacing: 0.12em; line-height: 13.6pt; padding-left: 0.12em; }
+.pl .hj .n { display: block; font-size: 17pt; font-weight: 700; line-height: 29pt; }
+.pl .tx { position: absolute; left: 125pt; top: 11pt; width: 192pt; }
+.pl .ct { font-size: 7.6pt; font-weight: 700; letter-spacing: 0.16em; }
+.pl .ct i { display: inline-block; width: 6pt; height: 6pt; border-radius: 3pt; margin-right: 4pt; vertical-align: 0.4pt; }
+.pl h3 { margin-top: 4pt; font-size: 13.4pt; font-weight: 700; line-height: 16.4pt; max-height: 32.8pt; overflow: hidden; }
+.pl .ds { margin-top: 3pt; font-size: 9.4pt; font-weight: 300; line-height: 13pt; height: 26pt; overflow: hidden; color: #4A4540; }
+.pl .dt { margin-top: 6pt; }
+.pl .r { position: relative; padding-left: 14pt; font-size: 9.2pt; line-height: 12.5pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 1.5pt; }
+.pl .r svg { position: absolute; left: 0; top: 1.5pt; width: 9.5pt; height: 9.5pt; }
+.pl .r.h { font-weight: 700; }
+.pl .r .pr { font-weight: 400; color: #4A4540; }
+.pl .ac { position: absolute; left: 9pt; bottom: 9pt; height: 32pt; width: 100pt; }
+.pl .ac .ico { margin: 0 6pt 0 0; width: 32pt; height: 32pt; border-radius: 16pt; }
+.pl .ac .ico svg { width: 16pt; height: 16pt; margin-top: 8pt; }
+.ico { display: inline-block; width: 30pt; height: 30pt; border-radius: 15pt; margin-left: 7pt; text-align: center; vertical-align: top; }
+.ico svg { width: 15pt; height: 15pt; margin-top: 7.5pt; }
+.pl .pc { position: absolute; right: 9pt; top: 9pt; font-size: 7.4pt; font-weight: 700; letter-spacing: 0.1em; color: #FFFFFF; background: #8A8079; border-radius: 8pt; padding: 3pt 7pt 2.6pt 7pt; }
+
+/* ---------- INSTRUCTIVO ---------- */
+.ins-tit { position: absolute; left: 20pt; top: 62pt; font-size: 28pt; line-height: 32pt; color: {{ t.dark }}; }
+.ins-sub { position: absolute; left: 20pt; top: 98pt; width: 320pt; font-size: 10.5pt; font-weight: 300; line-height: 15pt; color: #5B5650; }
+.ins { position: absolute; left: 20pt; top: 134pt; width: 320pt; }
+.paso { position: relative; min-height: 58pt; padding: 0 0 0 66pt; margin-bottom: 12pt; }
+.paso .vis { position: absolute; left: 0; top: 0; width: 58pt; text-align: center; }
+.paso .vis .ico { margin: 0; width: 42pt; height: 42pt; border-radius: 21pt; }
+.paso .vis .ico svg { width: 20pt; height: 20pt; margin-top: 11pt; }
+.paso h4 { font-size: 13pt; font-weight: 700; line-height: 17pt; color: {{ t.dark }}; }
+.paso p { margin-top: 2pt; font-size: 10.5pt; font-weight: 300; line-height: 14.5pt; color: #4A4540; }
+.paso .chip { display: inline-block; white-space: nowrap; font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; border-radius: 10pt; padding: 3.5pt 8pt 3pt 8pt; }
+.colores { margin-top: 5pt; }
+.colores span { display: inline-block; margin: 0 7pt 3pt 0; font-size: 9pt; font-weight: 500; color: #4A4540; }
+.colores i { display: inline-block; width: 7pt; height: 7pt; border-radius: 3.5pt; margin-right: 3.5pt; vertical-align: 0; }
+
+/* ---------- BRAND TEXT (replaces the private logo) ---------- */
+.c-wm { position: absolute; left: 20pt; top: 31pt; font-size: 11pt; font-weight: 700; letter-spacing: 0.28em; color: {{ t.ink }}; }
+.c-wm i { color: {{ t.red }}; font-style: normal; }
+.p-pie .wm { font-size: 9pt; font-weight: 700; letter-spacing: 0.3em; color: {{ pc.accent }}; }
+
+</style>
+</head>
+<body>
+
+{# ================= COVER ================= #}
+<div class="pagina oscura">
+  <img class="hilo" src="{{ cover_ornament }}">
+  <img class="iso" src="{{ mark_light }}">
+  <div class="p-lbl">PLANES DEL MES</div>
+  <div class="p-mes serif">{{ month_title }}</div>
+  <div class="p-linea"></div><div class="p-anio">{{ year }}</div>
+  <div class="p-en">EN</div>
+  <div class="p-ciudad">{{ city.display_name }}</div>
+  <div class="p-region">{{ city.region|upper }}</div>
+  <div class="p-txt">{{ intro|safe }}</div>
+  <div class="p-cats">{% for c in categories %}<a href="#cat-{{ c.key }}"><i style="background: {{ c.color }};"></i>{{ c.label }} · {{ c.plans|length }}</a>{% endfor %}</div>
+  <div class="p-pie"><span class="wm">{{ brand.name }}</span><span class="der">{{ brand.site|upper }}</span></div>
+</div>
+
+{# ================= HOW TO USE ================= #}
+<div class="pagina clara">
+  <img class="mini" src="{{ header_garland }}">
+  <div class="c-wm">{{ brand.name }}<i>.</i></div>
+  <div class="c-ind">CÓMO USARLA</div>
+  <div class="ins-tit serif">Cómo usar esta guía</div>
+  <div class="ins-sub">Todo se puede tocar. Así funciona cada símbolo:</div>
+  <div class="ins">
+    <div class="paso"><div class="vis"><span class="ico" style="border: 1.3pt solid {{ t.dark }};">{{ icon_pin_dark|safe }}</span></div>
+      <h4>Ubicación</h4><p>Abre Google Maps con la dirección del plan para que sepas cómo llegar.</p></div>
+    <div class="paso"><div class="vis"><span class="ico" style="background: {{ t.dark }};">{{ icon_info_white|safe }}</span></div>
+      <h4>Más información</h4><p>Abre la página oficial del plan: horarios, precios y boletas si las hay.</p></div>
+    <div class="paso"><div class="vis"><span class="chip" style="background: {{ t.dark }}; color: {{ t.light }};"><span class="flecha">↑</span> ÍNDICE</span></div>
+      <h4>Volver al índice</h4><p>Desde cualquier página, vuelve a la lista de todos los planes.</p></div>
+    <div class="paso"><div class="vis"><span class="flecha" style="font-size: 26pt; color: #B0A497; line-height: 30pt;">›</span></div>
+      <h4>Toca un plan en el índice</h4><p>Vas directo a su página, sin tener que pasar hoja por hoja.</p></div>
+    <div class="paso"><div class="vis"><span class="chip" style="background: #8A8079; color: #FFFFFF; font-size: 6pt; padding: 3pt 5pt;">POR CONFIRMAR</span></div>
+      <h4>Por confirmar</h4><p>Algún dato todavía no es oficial. Revisa “Más información” antes de ir.</p></div>
+    <div class="paso"><div class="vis"><span style="display: inline-block; width: 40pt; line-height: 0;">{% for c in categories[:6] %}<i style="display: inline-block; width: 10pt; height: 10pt; border-radius: 5pt; margin: 1.5pt; background: {{ c.color }};"></i>{% endfor %}</span></div>
+      <h4>Cada color es una categoría</h4>
+      <div class="colores">{% for c in categories %}<span><i style="background: {{ c.color }};"></i>{{ c.label }}</span>{% endfor %}</div></div>
+  </div>
+  <div class="pie">{{ brand.site|upper }}<span class="der">{{ month_title|upper }} {{ year }}</span></div>
+</div>
+
+{# ================= INDEX (paginated in Python) ================= #}
+{% for page in index_pages %}
+<div class="pagina clara" {% if loop.first %}id="indice"{% endif %}>
+  <img class="mini" src="{{ header_garland }}">
+  <div class="c-wm">{{ brand.name }}<i>.</i></div>
+  <div class="c-ind">ÍNDICE {{ loop.index }}/{{ index_pages|length }}</div>
+  {% if loop.first %}
+  <div class="i-tit serif">Todo el mes</div>
+  <div class="i-sub">Por categoría y en orden de fecha. Toca un plan para ir directo a él.</div>
+  {% endif %}
+  <div class="i-lista" style="top: {{ 128 if loop.first else 66 }}pt;">
+    {% for b in page %}
+      {% if b.kind == 'header' %}
+      <div class="i-cab" id="cat-{{ b.category.key }}" style="background: {{ b.category.color }};"><i></i>{{ b.category.label|upper }}<span class="n">{{ b.category.plans|length }}</span></div>
+      {% else %}{% set p = b.plan %}
+      <a class="i-fila" href="#plan-{{ p.n }}">
+        <span class="f"><span class="d" style="background: {{ p.color }};">{{ p.day_abbr }}</span><span class="n">{{ p.day_num }}</span></span>
+        <span class="t">{{ p.title }}</span><span class="l">{{ p.venue_short }}</span><span class="ir flecha">›</span>
+      </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <div class="pie">{{ brand.site|upper }}<span class="der">{{ month_title|upper }} {{ year }}</span></div>
+</div>
+{% endfor %}
+
+{# ================= PLANS, 3 PER PAGE ================= #}
+{% set total_pages = (plans|length / per_page)|round(0, 'ceil')|int %}
+{% for group in plans|batch(per_page) %}
+<div class="pagina clara">
+  <img class="mini" src="{{ header_garland }}">
+  <div class="c-wm">{{ brand.name }}<i>.</i></div>
+  <a class="c-ind" href="#indice"><span class="flecha">↑</span> ÍNDICE</a>
+  <div class="rng serif">Del <b>{{ group[0].day_num|int }}</b> al <b>{{ group[-1].day_num|int }}</b> de {{ month }}</div>
+  <div class="lista3">
+    {% for p in group %}
+    <div class="pl" id="plan-{{ p.n }}">
+      <img class="im" src="{{ p.image }}">
+      <div class="br" style="background: {{ p.color }};"></div>
+      <div class="hj"><span class="d" style="background: {{ p.color }};">{{ p.day_abbr }}</span><span class="n">{{ p.day_num }}</span></div>
+      <div class="tx">
+        <div class="ct" style="color: {{ p.color }};"><i style="background: {{ p.color }};"></i>{{ p.category_label|upper }}</div>
+        <h3>{{ p.title }}</h3>
+        <div class="ds">{{ p.description }}</div>
+        <div class="dt">
+          <div class="r h">{{ p.icon_clock|safe }}{{ p.hours }}</div>
+          <div class="r">{{ p.icon_pin|safe }}{{ p.venue_short }}</div>
+          <div class="r">{{ p.icon_ticket|safe }}<span class="pr">{{ p.price }}</span></div>
+        </div>
+      </div>
+      {% if p.to_be_confirmed %}<div class="pc">POR CONFIRMAR</div>{% endif %}
+      <div class="ac">
+        <a class="ico" style="background: #FFFFFF; border: 1.2pt solid {{ p.color }};" href="{{ p.maps_url }}">{{ p.icon_pin_button|safe }}</a><a class="ico" style="background: {{ p.color }};" href="{{ p.link }}">{{ icon_info_white|safe }}</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="pie">PÁGINA {{ loop.index }} DE {{ total_pages }}<span class="der">{{ brand.site|upper }}</span></div>
+</div>
+{% endfor %}
+
+{# ================= CLOSING ================= #}
+<div class="pagina oscura">
+  <img class="adorno" src="{{ closing_ornament }}">
+  <div class="cierre-tit serif">Gracias por explorar<br>con nosotros.</div>
+  <div class="cierre-sub">{{ t.farewell }} <b>{{ brand.name }}</b></div>
+  <div class="cierre-cita">“{{ closing_quote }}”</div>
+  <div class="proximo"><div class="lbl">NOS VEMOS EN {{ next_month|upper }}</div>
+    <div class="h2"><span class="d">{{ next_month[:3]|upper }}</span><span class="n">01</span></div></div>
+  {% if sample %}<div class="muestra">Guía de ejemplo con datos ficticios.</div>{% endif %}
+  <div class="p-pie"><span class="wm">{{ brand.name }}</span><span class="der">{{ brand.site|upper }}</span></div>
+</div>
+
+</body>
+</html>

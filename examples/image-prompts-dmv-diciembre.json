@@ -1,0 +1,37 @@
+{
+ "city": "DMV",
+ "month": "diciembre",
+ "year": 2026,
+ "plans": [
+  {
+   "n": 1,
+   "title": "Mercado navideño junto al río",
+   "date_text": "Mar 1 dic",
+   "category": "Temporada",
+   "venue": "Muelle del Río, Ciudad Ejemplo",
+   "idea": "Una sola caseta de mercado navideño iluminada al anochecer, con una taza humeante en primer plano: se entiende \"mercado de Navidad\" sin leer nada.",
+   "template_prompt": "Professional photograph, vertical 2:3. A single wooden Christmas market stall glowing at blue hour on a city street, warm string lights and pine garlands framing it. In the foreground, a gloved hand holds a steaming mug of hot cider, sharp focus; the stall softly blurred behind. Subject centered in the middle third of the frame. Shot on a 50mm lens at f/1.8, natural cinematic light, warm gold and deep green tones, clean composition with generous negative space, realistic detail. No text, no readable signs, no logos, no watermarks.",
+   "cover_prompt": "Professional photograph, horizontal 3:2. Blue-hour scene of a cozy outdoor Christmas market on a downtown street: one wooden stall with warm string lights on the right third, a couple in winter coats browsing handmade ornaments, faces turned away from camera. Left side open with soft bokeh lights. Shot on a 35mm lens at f/2, natural light, warm gold, red and pine green palette, calm and uncluttered, editorial travel style. No text, no readable signs, no logos, no watermarks."
+  },
+  {
+   "n": 2,
+   "title": "Nueva galería de aviación",
+   "date_text": "Mié 2 dic",
+   "category": "Novedades",
+   "venue": "Museo del Aire, Ciudad Ejemplo",
+   "idea": "Un jet moderno suspendido en una sala luminosa y un niño que lo mira hacia arriba: se entiende \"museo de aviones\" al instante.",
+   "template_prompt": "Professional photograph, vertical 2:3. Low-angle view inside a bright modern museum gallery: a sleek fighter jet suspended from the ceiling, dramatic and centered in the upper half. At the bottom, a small boy seen from behind looks up in awe. Clean white architecture, soft daylight from tall windows, shot on a 24mm lens, crisp detail, cool silver and soft blue tones, minimal and uncluttered. No text, no readable signs, no logos, no insignia, no watermarks.",
+   "cover_prompt": "Professional photograph, horizontal 3:2. Wide view of a bright modern aviation museum hall: a sleek jet suspended in the center-left, sunlight streaming through tall windows. On the right, a father and daughter seen from behind point up at the aircraft. Shot on a 24mm lens, natural daylight, clean lines, silver, white and soft blue palette, calm editorial composition. No text, no readable signs, no logos, no insignia, no watermarks."
+  },
+  {
+   "n": 3,
+   "title": "Arte japonés en laca y oro",
+   "date_text": "Jue 3 dic",
+   "category": "Cultura",
+   "venue": "Museo de Arte Asiático, Ciudad Ejemplo",
+   "idea": "Una sola pieza de laca dorada bajo un foco en una vitrina oscura: se entiende \"exposición de arte japonés\" sin explicación.",
+   "template_prompt": "Professional museum photograph, vertical 2:3. A single antique Japanese black lacquer box decorated with gold maki-e cranes, displayed alone inside a glass case under a soft spotlight, centered in the frame. Deep dark background, gentle reflections on the glass, shot on a 90mm macro lens at f/4, rich black and warm gold tones, elegant, quiet and minimal. No text, no labels, no logos, no watermarks.",
+   "cover_prompt": "Professional museum photograph, horizontal 3:2. A dim, elegant gallery with one illuminated glass case on the right third holding a gold and black Japanese lacquer box; a young Latina woman on the left, seen in profile, leans in to admire it. Dark background, warm gold spotlight, shot on a 50mm lens at f/2, refined and uncluttered composition. No text, no labels, no logos, no watermarks."
+  }
+ ]
+}

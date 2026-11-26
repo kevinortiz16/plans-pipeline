@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Prompts de ilustraciones · {{ display_name }} · {{ month|capitalize }} {{ year }}</title><style>
+{% include "_fonts.html" %}
+@page { size: 612pt 792pt; margin: 48pt 50pt 50pt 50pt;
+  @bottom-left { content: "{{ brand.name }} · Prompts de ilustraciones · {{ display_name }} · {{ month|capitalize }} {{ year }}"; color: #8A8079; font-family: "Atkinson"; font-size: 8.5pt; }
+  @bottom-right { content: counter(page); color: #8A8079; font-family: "Atkinson"; font-size: 8.5pt; } }
+body { color: #1F1C1A; }
+.cover { page-break-after: always; padding-top: 110pt; }
+.cover .k { color: #8A8079; font-size: 11pt; font-weight: 700; letter-spacing: 0.22em; }
+.cover h1 { font-size: 34pt; line-height: 40pt; margin-top: 10pt; }
+.cover .line { width: 60pt; height: 3pt; background: {{ accent }}; margin: 18pt 0; }
+.cover p, .cover li { font-size: 12pt; line-height: 18.5pt; color: #4A4540; }
+.cover p { margin-bottom: 8pt; max-width: 460pt; }
+.cover ol { margin: 4pt 0 10pt 18pt; max-width: 450pt; }
+.sizes { margin-top: 14pt; border-collapse: collapse; font-size: 10.5pt; }
+.sizes td { border: 0.8pt solid #E3D7C2; padding: 5pt 8pt; vertical-align: top; }
+.sizes td:first-child { font-weight: 700; background: #F4F0E8; }
+.plan { page-break-inside: avoid; margin-bottom: 22pt; padding-bottom: 16pt; border-bottom: 0.8pt solid #E3D7C2; }
+.plan h2 { font-size: 15.5pt; line-height: 20pt; }
+.plan h2 .n { display: inline-block; min-width: 26pt; color: {{ accent }}; }
+.meta { margin-top: 3pt; font-size: 10pt; color: #6E655E; }
+.idea { margin-top: 6pt; font-size: 10.5pt; line-height: 15pt; font-style: italic; color: #4A4540; border-left: 2.5pt solid {{ accent }}; padding-left: 8pt; }
+.p { margin-top: 9pt; }
+.p .tag { font-size: 9.5pt; font-weight: 700; letter-spacing: 0.12em; }
+.p .tag span { font-weight: 400; letter-spacing: 0; color: #6E655E; }
+.p .box { margin-top: 4pt; background: #F4F0E8; border: 0.8pt solid #E3D7C2; border-radius: 6pt; padding: 9pt 11pt; font-size: 10.3pt; line-height: 15pt; white-space: pre-wrap; }
+</style></head><body>
+<div class="cover">
+  <div class="k">PROMPTS · IMÁGENES</div>
+  <h1>Ilustraciones de los planes<br>{{ display_name }} · {{ month|capitalize }} {{ year }}</h1>
+  <div class="line"></div>
+  <p>{{ plans|length }} planes, en el mismo orden de la guía. Cada plan tiene dos prompts:</p>
+  <table class="sizes">
+    <tr><td>PLANTILLA</td><td>Vertical {{ rules.template_ratio }} (1024 × 1536). Guárdala como <b>img/N.png</b></td></tr>
+    <tr><td>COVER</td><td>Horizontal {{ rules.cover_ratio }} (1536 × 1024). Guárdala como <b>img/cover/N.png</b></td></tr>
+  </table>
+  <p style="margin-top: 16pt;"><b>Cómo usarlo:</b></p>
+  <ol>
+    <li>Pega cada prompt tal cual en el generador de imágenes y elige la proporción indicada.</li>
+    <li>Si la imagen trae texto, letreros legibles o logos, pide que los quite.</li>
+    <li>Guárdala con el número N del plan.</li>
+  </ol>
+</div>
+{% for p in plans %}
+<div class="plan">
+  <h2><span class="n">{{ p.n }}.</span>{{ p.title }}</h2>
+  <div class="meta">{{ p.date_text }} · {{ p.category }}{% if p.venue %} · {{ p.venue }}{% endif %}</div>
+  <div class="idea">{{ p.idea }}</div>
+  <div class="p"><div class="tag">PLANTILLA <span>· vertical {{ rules.template_ratio }} · img/{{ p.n }}.png</span></div><div class="box">{{ p.template_prompt }}</div></div>
+  <div class="p"><div class="tag">COVER <span>· horizontal {{ rules.cover_ratio }} · img/cover/{{ p.n }}.png</span></div><div class="box">{{ p.cover_prompt }}</div></div>
+</div>
+{% endfor %}
+</body></html>

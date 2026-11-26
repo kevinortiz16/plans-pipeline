@@ -1,0 +1,54 @@
+{
+ "city": "DMV",
+ "month": "diciembre",
+ "year": 2026,
+ "spoken_name": "",
+ "weeks": [
+  {
+   "start": "2026-11-30",
+   "end": "2026-12-06",
+   "plans": [
+    {
+     "title": "Mercado navideño junto al río",
+     "day": "Todos los días",
+     "narration": "Arrancamos con el mercado navideño junto al río: casetas de madera, artesanías y sidra caliente frente al agua. Ve al atardecer, cuando prenden las luces, y la entrada es gratis.",
+     "style": "Mercado de invierno cálido, hora azul",
+     "music": "Campanitas y guitarra acústica suave",
+     "prompt": "Vertical 9:16, 11 seconds, warm winter market at blue hour.\nShot 1 (0-4s): establishing shot of the place, slow push in.\nShot 2 (4-8s): a Latina woman seen from behind enjoys the moment, natural light.\nShot 3 (8-11s): close-up detail that sums up the plan, shallow depth of field.\nSound: soft bells and gentle acoustic guitar instrumental music, light ambience.\nNo dialogue, no voiceover, no on-screen text, no logos or brand names."
+    },
+    {
+     "title": "Nueva galería de aviación",
+     "day": "Desde el miércoles 2",
+     "narration": "El museo del aire abrió una galería nueva con aviones modernos colgando del techo y simuladores para niños. Es gratis, solo reserva tu pase en línea antes de ir.",
+     "style": "Documental luminoso, tomas amplias",
+     "music": "Electrónica ligera e inspiradora",
+     "prompt": "Vertical 9:16, 11 seconds, bright documentary, wide shots.\nShot 1 (0-4s): establishing shot of the place, slow push in.\nShot 2 (4-8s): a Latina woman seen from behind enjoys the moment, natural light.\nShot 3 (8-11s): close-up detail that sums up the plan, shallow depth of field.\nSound: light, uplifting electronic instrumental music, light ambience.\nNo dialogue, no voiceover, no on-screen text, no logos or brand names."
+    },
+    {
+     "title": "Concierto de villancicos en la catedral",
+     "day": "Sábado 5",
+     "narration": "El sábado hay concierto de villancicos en la catedral, con coro completo y órgano. Es de esos planes que te ponen la piel de gallina, y las entradas empiezan en veinticinco dólares.",
+     "style": "Cine clásico, velas y piedra",
+     "music": "Coro y órgano, eco de catedral",
+     "prompt": "Vertical 9:16, 12 seconds, classic cinema, candles and stone.\nShot 1 (0-4s): establishing shot of the place, slow push in.\nShot 2 (4-8s): a Latina woman seen from behind enjoys the moment, natural light.\nShot 3 (8-12s): close-up detail that sums up the plan, shallow depth of field.\nSound: choir and organ with cathedral reverb instrumental music, light ambience.\nNo dialogue, no voiceover, no on-screen text, no logos or brand names."
+    },
+    {
+     "title": "Desfile de barcos iluminados",
+     "day": "Sábado 5",
+     "narration": "También el sábado, en el puerto viejo, decenas de botes decorados con luces navegan frente al malecón. Lleva chocolate caliente, llega temprano para buscar puesto y disfruta el desfile, que es gratis.",
+     "style": "Noche junto al agua, reflejos",
+     "music": "Banda de bronces navideña, alegre",
+     "prompt": "Vertical 9:16, 12 seconds, night by the water, reflections.\nShot 1 (0-4s): establishing shot of the place, slow push in.\nShot 2 (4-8s): a Latina woman seen from behind enjoys the moment, natural light.\nShot 3 (8-12s): close-up detail that sums up the plan, shallow depth of field.\nSound: cheerful Christmas brass band instrumental music, light ambience.\nNo dialogue, no voiceover, no on-screen text, no logos or brand names."
+    },
+    {
+     "title": "Pista de hielo en el jardín de esculturas",
+     "day": "Domingo 6",
+     "narration": "Y mi ñapa: la pista de hielo del jardín de esculturas ya abrió. Patinas rodeado de arte y luces, alquilan patines ahí mismo y la entrada cuesta entre doce y quince dólares.",
+     "style": "Comedia romántica invernal",
+     "music": "Vals navideño de cuerdas",
+     "prompt": "Vertical 9:16, 12 seconds, winter romantic comedy.\nShot 1 (0-4s): establishing shot of the place, slow push in.\nShot 2 (4-8s): a Latina woman seen from behind enjoys the moment, natural light.\nShot 3 (8-12s): close-up detail that sums up the plan, shallow depth of field.\nSound: Christmas string waltz instrumental music, light ambience.\nNo dialogue, no voiceover, no on-screen text, no logos or brand names."
+    }
+   ]
+  }
+ ]
+}

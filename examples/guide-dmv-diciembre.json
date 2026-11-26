@@ -1,0 +1,153 @@
+{
+ "city": "DMV",
+ "month": "diciembre",
+ "year": 2026,
+ "sample": true,
+ "closing_quote": "",
+ "plans": [
+  {
+   "title": "Mercado navideño junto al río",
+   "category": "temporada",
+   "date": "2026-12-01",
+   "description": "Casetas de madera, artesanías y sidra caliente frente al agua.",
+   "hours": "Todos los días, 11 am – 9 pm",
+   "venue": "Muelle del Río, 100 Water St, Ciudad Ejemplo, DC",
+   "maps_query": "",
+   "price": "Gratis",
+   "to_be_confirmed": false,
+   "link": "https://example.com/planes/1"
+  },
+  {
+   "title": "Noche de velitas latinoamericana",
+   "category": "cultural",
+   "date": "2026-12-07",
+   "description": "Faroles, buñuelos y música en vivo, como en casa.",
+   "hours": "6:00 pm – 9:00 pm",
+   "venue": "Plaza Central, 200 Main St, Ciudad Ejemplo, DC",
+   "maps_query": "",
+   "price": "Gratis",
+   "to_be_confirmed": false,
+   "link": "https://example.com/planes/2"
+  },
+  {
+   "title": "Nueva galería de aviación",
+   "category": "novedades",
+   "date": "2026-12-02",
+   "description": "Abre una sala con aviones modernos y simuladores.",
+   "hours": "10:00 am – 5:30 pm",
+   "venue": "Museo del Aire, 600 Avenue A, Ciudad Ejemplo, DC",
+   "maps_query": "",
+   "price": "Gratis con pase",
+   "to_be_confirmed": false,
+   "link": "https://example.com/planes/3"
+  },
+  {
+   "title": "Arte japonés en laca y oro",
+   "category": "cultural",
+   "date": "2026-12-03",
+   "description": "Piezas de laca de cuatro siglos en una sala íntima.",
+   "hours": "10:00 am – 5:30 pm",
+   "venue": "Museo de Arte Asiático, 1050 Avenue B, Ciudad Ejemplo, DC",
+   "maps_query": "",
+   "price": "Gratis",
+   "to_be_confirmed": false,
+   "link": "https://example.com/planes/4"
+  },
+  {
+   "title": "Concierto de villancicos en la catedral",
+   "category": "conciertos",
+   "date": "2026-12-05",
+   "description": "Coro y órgano con clásicos de Navidad.",
+   "hours": "7:30 pm",
+   "venue": "Catedral Ejemplo, 3101 Hill Ave, Ciudad Ejemplo, DC",
+   "maps_query": "",
+   "price": "Desde $25",
+   "to_be_confirmed": false,
+   "link": "https://example.com/planes/5"
+  },
+  {
+   "title": "Desfile de barcos iluminados",
+   "category": "eventos",
+   "date": "2026-12-05",
+   "description": "Botes decorados con luces navegan por el puerto.",
+   "hours": "5:30 pm – 7:30 pm",
+   "venue": "Puerto Viejo, 1 Harbor Rd, Ciudad Costera, MD",
+   "maps_query": "",
+   "price": "Gratis",
+   "to_be_confirmed": false,
+   "link": "https://example.com/planes/6"
+  },
+  {
+   "title": "Pista de hielo en el jardín de esculturas",
+   "category": "temporada",
+   "date": "2026-12-06",
+   "description": "Patina rodeado de esculturas y luces.",
+   "hours": "11:00 am – 9:00 pm",
+   "venue": "Jardín de Esculturas, 700 Avenue C, Ciudad Ejemplo, DC",
+   "maps_query": "",
+   "price": "$12 – $15",
+   "to_be_confirmed": false,
+   "link": "https://example.com/planes/7"
+  },
+  {
+   "title": "Feria de comida latina de invierno",
+   "category": "eventos",
+   "date": "2026-12-12",
+   "description": "Tamales, arepas, pupusas y chocolate caliente.",
+   "hours": "12:00 pm – 8:00 pm",
+   "venue": "Centro Comunitario, 45 Elm St, Ciudad Vecina, VA",
+   "maps_query": "",
+   "price": "Entrada libre",
+   "to_be_confirmed": false,
+   "link": "https://example.com/planes/8"
+  },
+  {
+   "title": "Comedia en español: noche de stand-up",
+   "category": "entretenimiento",
+   "date": "2026-12-12",
+   "description": "Tres comediantes latinos, una noche de risa.",
+   "hours": "8:00 pm",
+   "venue": "Teatro Pequeño, 12 Oak Ave, Ciudad Ejemplo, DC",
+   "maps_query": "",
+   "price": "$30",
+   "to_be_confirmed": false,
+   "link": "https://example.com/planes/9"
+  },
+  {
+   "title": "Bosque de luces en el jardín botánico",
+   "category": "temporada",
+   "date": "2026-12-13",
+   "description": "Un sendero de luces entre árboles centenarios.",
+   "hours": "5:00 pm – 10:00 pm",
+   "venue": "Jardín Botánico, 1800 Garden Rd, Ciudad Vecina, MD",
+   "maps_query": "",
+   "price": "$28 adultos",
+   "to_be_confirmed": true,
+   "link": "https://example.com/planes/10"
+  },
+  {
+   "title": "Biblioteca con terraza secreta",
+   "category": "descubrir",
+   "date": "2026-12-14",
+   "description": "Una terraza con vista que casi nadie conoce.",
+   "hours": "9:00 am – 6:00 pm",
+   "venue": "Biblioteca Central, 901 Library St, Ciudad Ejemplo, DC",
+   "maps_query": "",
+   "price": "Gratis",
+   "to_be_confirmed": false,
+   "link": "https://example.com/planes/11"
+  },
+  {
+   "title": "Orquesta juvenil: Cascanueces",
+   "category": "conciertos",
+   "date": "2026-12-19",
+   "description": "Versión familiar del ballet con orquesta en vivo.",
+   "hours": "3:00 pm",
+   "venue": "Auditorio Escolar, 77 School Ln, Ciudad Vecina, VA",
+   "maps_query": "",
+   "price": "Desde $15",
+   "to_be_confirmed": false,
+   "link": "https://example.com/planes/12"
+  }
+ ]
+}

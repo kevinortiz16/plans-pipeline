@@ -1,0 +1,88 @@
+# Default configuration. Copy this file, edit it and pass it with --config to use your own brand.
+# Everything the reader sees is in Spanish because the guides are written for a Spanish-speaking audience.
+
+brand:
+  name: "PLANES"                 # shown in headers, cover and closing page
+  site: "example.com/planes"     # shown in every footer
+
+# Category keys, in priority order. The order breaks ties between plans on the same day.
+categories:
+  - {key: cultural, label: "Cultura"}
+  - {key: temporada, label: "Temporada"}
+  - {key: eventos, label: "Eventos"}
+  - {key: novedades, label: "Novedades"}
+  - {key: conciertos, label: "Conciertos"}
+  - {key: entretenimiento, label: "Entretenimiento"}
+  - {key: descubrir, label: "Para descubrir"}
+
+# City colors are used only on the cover and the closing page.
+cities:
+  DMV:
+    aliases: [DC, WASHINGTON-DC]
+    slug: washington-dc
+    display_name: "Washington D.C."
+    spoken_name: "Washington D.C."
+    region: "Washington DC · Maryland · Virginia"
+    closing_quote: "Washington D.C. no se recorre en un día. Se recorre una semana a la vez, y esta es tuya."
+    palette: {name: "#D2B48C", accent: "#E3B23C", ornament: "#C9962B", ornament2: "#F0D589"}
+  NYC:
+    aliases: [NY, NEW-YORK]
+    slug: new-york
+    display_name: "Nueva York"
+    spoken_name: "Nueva York"
+    region: "Nueva York · New Jersey · Long Island"
+    closing_quote: "Nueva York no se recorre en un día. Se recorre una semana a la vez, y esta es tuya."
+    palette: {name: "#A9C3DA", accent: "#7FA3C4", ornament: "#4F6478", ornament2: "#A9C3DA"}
+  MIA:
+    aliases: [MIAMI]
+    slug: miami
+    display_name: "Miami"
+    spoken_name: "Miami"
+    region: "Miami-Dade · Broward · Palm Beach · Los Cayos"
+    closing_quote: "Miami no se vive en un día. Se vive una semana a la vez, y esta es tuya."
+    palette: {name: "#E07445", accent: "#F0A15E", ornament: "#C65A2E", ornament2: "#F2B27A"}
+
+# One visual theme per month, shared by every city. Add a month here to support it.
+themes:
+  diciembre:
+    dark: "#163A2E"     # pine green
+    light: "#F7F1E6"    # cream
+    metal: "#D4AF5A"    # gold
+    red: "#B3262E"
+    ink: "#1F1C1A"
+    farewell: "Feliz Navidad de parte de"
+    category_colors:
+      cultural: "#1F6B4E"
+      temporada: "#B3262E"
+      eventos: "#B8862A"
+      novedades: "#2F6688"
+      conciertos: "#7A2C52"
+      entretenimiento: "#C65A2E"
+      descubrir: "#5C8F78"
+
+guide:
+  max_title_chars: 44
+  max_description_chars: 80
+  plans_per_page: 3
+  card_image_px: [448, 648]      # 112 x 162 pt at 4x
+
+scripts:
+  plans_per_week: 5
+  words_per_second: 2.7          # pace of a spoken Spanish reel
+  min_seconds: 10
+  max_seconds: 12
+  tolerance_seconds: 1           # allowed gap between narration and video prompt
+  bonus_opener: "Y mi ñapa"      # the last plan of the week must start with this
+  hook: "Estos son los mejores planes para esta semana en {city}"
+  cta: "Escribe la palabra INFO para enviarte todos los detalles, guarda este video y sígueme para conocer los planes de cada semana en {city}"
+
+image_prompts:
+  max_words: 140
+  template_ratio: "2:3"
+  cover_ratio: "3:2"
+  required_clauses: ["no text", "no logos"]
+
+publishing:
+  timezone: "America/New_York"
+  visible_days: 7
+  featured_per_week: 3

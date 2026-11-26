@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Generated output and private material: never commit real data
+out/
+*.pdf
+!docs/samples/*.pdf
+private/
+reportes/
+datos/
+img/
+.env
+*.env
+*.key

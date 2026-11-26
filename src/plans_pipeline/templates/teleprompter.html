@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Guion teleprompter · {{ display_name }} · {{ month|capitalize }} {{ year }}</title><style>
+{% include "_fonts.html" %}
+@page { size: 612pt 792pt; margin: 54pt; background: #111111;
+  @bottom-right { content: counter(page); color: #555; font-family: "Atkinson"; font-size: 11pt; } }
+body { color: #FFFFFF; }
+.cover { page-break-after: always; padding-top: 150pt; }
+.cover .k { color: {{ accent }}; font-size: 15pt; font-weight: 700; letter-spacing: 0.2em; }
+.cover h1 { font-size: 44pt; line-height: 50pt; margin-top: 12pt; }
+.cover p { margin-top: 22pt; font-size: 15pt; line-height: 23pt; color: #BBBBBB; }
+.cover ul { margin-top: 16pt; font-size: 15pt; line-height: 24pt; color: #BBBBBB; padding-left: 20pt; }
+.week { page-break-before: always; }
+.head { border-bottom: 2pt solid {{ accent }}; padding-bottom: 10pt; margin-bottom: 26pt; }
+.head .k { color: {{ accent }}; font-size: 14pt; font-weight: 700; letter-spacing: 0.2em; }
+.head h2 { font-size: 26pt; line-height: 32pt; margin-top: 4pt; }
+.head .t { font-size: 12pt; color: #999; margin-top: 4pt; }
+.block { margin-bottom: 30pt; page-break-inside: avoid; }
+.tag { font-size: 12.5pt; font-weight: 700; letter-spacing: 0.14em; color: {{ accent }}; margin-bottom: 6pt; }
+.tag .s { color: #777; font-weight: 400; letter-spacing: 0.04em; }
+.read { font-size: 30pt; line-height: 44pt; }
+.read.strong { font-weight: 700; }
+.read b { color: {{ accent }}; font-weight: 700; }
+.sep { height: 1pt; background: #333; margin: 6pt 0 30pt 0; }
+</style></head><body>
+<div class="cover">
+  <div class="k">GUION · TELEPROMPTER</div>
+  <h1>Planes de la semana<br>en {{ display_name }}</h1>
+  <p>{{ month|capitalize }} {{ year }} · {{ weeks|length }} semanas · {{ rules.plans_per_week }} planes por semana</p>
+  <ul>
+    <li>Lee solo el texto grande en blanco.</li>
+    <li>Las etiquetas en color son para ti; no se leen en voz alta.</li>
+    <li>Cada plan dura entre {{ rules.min_seconds }} y {{ rules.max_seconds }} segundos.</li>
+  </ul>
+</div>
+{% for w in weeks %}
+<div class="week">
+  <div class="head"><div class="k">SEMANA {{ loop.index }}</div><h2>{{ w.range|capitalize }}</h2>
+    <div class="t">Duración aproximada del video: {{ w.total_seconds }} s</div></div>
+  <div class="block"><div class="tag">GANCHO <span class="s">· ~{{ w.hook_seconds }} s</span></div>
+    <div class="read strong">{{ w.hook }}</div></div>
+  <div class="sep"></div>
+  {% for p in w.plans %}
+  <div class="block"><div class="tag">PLAN {{ loop.index }} · {{ p.title|upper }} <span class="s">· {{ p.day }} · ~{{ p.seconds }} s</span></div>
+    <div class="read">{% if p.narration_opener %}<b>{{ p.narration_opener }}</b>{% endif %}{{ p.narration_rest }}</div></div>
+  {% endfor %}
+  <div class="sep"></div>
+  <div class="block"><div class="tag">CIERRE <span class="s">· ~{{ w.cta_seconds }} s</span></div>
+    <div class="read strong">{{ w.cta }}</div></div>
+</div>
+{% endfor %}
+</body></html>
